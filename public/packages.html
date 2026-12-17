@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tour Packages | Tours and Travel</title>
+    <meta
+      name="description"
+      content="Browse thoughtful Kenya safari, coast and international tour packages. Filter by destination, travel style and budget."
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body data-page="packages">
+    <div id="site-header"></div>
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <p class="breadcrumb">Home <span>/</span> Tour Packages</p>
+          <p class="eyebrow eyebrow-light">MADE FOR YOUR KIND OF TRAVEL</p>
+          <h1>Find a journey<br>that feels like you.</h1>
+          <p>Browse our handpicked escapes, then make them your own.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container section-heading">
+          <p class="eyebrow">THE GOOD KIND OF GETAWAY</p>
+          <h2>Explore our tour packages</h2>
+          <p>
+            Every trip can be tailored. These are just a few ways to get
+            started.
+          </p>
+        </div>
+
+        <div
+          class="container filters"
+          aria-label="Filter tour packages"
+        >
+          <label>
+            Destination
+            <select id="filter-destination">
+              <option value="">All destinations</option>
+            </select>
+          </label>
+          <label>
+            Travel style
+            <select id="filter-type">
+              <option value="">Any style</option>
+              <option>Individual</option>
+              <option>Couple</option>
+              <option>Group</option>
+            </select>
+          </label>
+          <label>
+            Maximum price
+            <span id="price-output">KES 250,000</span>
+            <input
+              id="filter-price"
+              type="range"
+              min="10000"
+              max="250000"
+              step="5000"
+              value="250000"
+            >
+          </label>
+          <button
+            type="button"
+            class="button button-dark"
+            id="clear-filters"
+          >
+            Clear filters
+          </button>
+        </div>
+
+        <div class="container package-results">
+          <p id="package-count" class="result-count" aria-live="polite"></p>
+          <div class="card-grid" id="all-packages"></div>
+        </div>
+      </section>
+
+      <div class="modal-backdrop" id="package-modal" hidden>
+        <section
+          class="package-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-title"
+        >
+          <button
+            type="button"
+            class="modal-close"
+            aria-label="Close details"
+          >
+            ×
+          </button>
+          <div id="modal-content"></div>
+        </section>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="/js/main.js" defer></script>
+    <script src="/js/pages.js" defer></script>
+  </body>
+</html>

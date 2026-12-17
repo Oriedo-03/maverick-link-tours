@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Login | Maverick Link Tours and Travel</title>
+    <link rel="stylesheet" href="/admin-assets/admin.css">
+  </head>
+  <body class="admin-login-page">
+    <main class="login-card">
+      <a class="admin-brand" href="/">Maverick Link <span>Tours and Travel</span></a>
+      <h1>Admin sign in</h1>
+      <p>Sign in to manage bookings, packages, and messages.</p>
+      <div class="login-error" role="alert" hidden>Invalid email or password.</div>
+      <form method="post" action="/admin/login">
+        <input type="hidden" name="_csrf" value="__CSRF_TOKEN__">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="username" maxlength="160" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="200" required>
+        <button type="submit">Sign in</button>
+      </form>
+      <a class="back-link" href="/">← Back to website</a>
+    </main>
+    <script src="/admin-assets/login.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Dashboard | Maverick Link Tours and Travel</title>
+    <link rel="stylesheet" href="/admin-assets/admin.css">
+  </head>
+  <body class="admin-shell-page">
+    <header class="admin-topbar">
+      <a class="admin-brand" href="/">Maverick Link <span>Tours and Travel</span></a>
+      <nav class="admin-nav" aria-label="Admin sections">
+        <button type="button" class="active" data-view="overview">Overview</button>
+        <button type="button" data-view="packages">Packages</button>
+        <button type="button" data-view="destinations">Destinations</button>
+        <button type="button" data-view="bookings">Bookings</button>
+        <button type="button" data-view="messages">Messages</button>
+        <button type="button" data-view="settings">Settings</button>
+        <button type="button" data-view="admins">Admins</button>
+      </nav>
+      <div class="admin-account">
+        <span id="admin-email">Loading…</span>
+        <button id="admin-logout" type="button" class="button-secondary">Sign out</button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div id="admin-notice" class="admin-notice" role="status" hidden></div>
+      <section id="view-overview" class="admin-view active">
+        <div class="admin-heading">
+          <div><p class="admin-eyebrow">MAVERICK LINK TOURS AND TRAVEL</p><h1>Overview</h1></div>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card"><span>New bookings</span><strong id="metric-bookings">—</strong></article>
+          <article class="metric-card"><span>Active packages</span><strong id="metric-packages">—</strong></article>
+          <article class="metric-card"><span>Revenue estimate</span><strong id="metric-revenue">—</strong></article>
+        </div>
+        <section class="admin-panel">
+          <div class="panel-heading"><h2>Latest bookings</h2><button class="text-button" type="button" data-go="bookings">View all</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Reference</th><th>Traveller</th><th>Package</th><th>Travel date</th><th>Status</th><th>Total</th></tr></thead><tbody id="latest-bookings"></tbody></table></div>
+        </section>
+      </section>
+
+      <section id="view-packages" class="admin-view" hidden>
+        <div class="admin-heading">
+          <div><p class="admin-eyebrow">TRIPS AND EXPERIENCES</p><h1>Packages</h1></div>
+          <button id="add-package" class="button-primary" type="button">Add package</button>
+        </div>
+        <div class="admin-toolbar">
+          <label>Search packages<input id="package-search" type="search" placeholder="Title, slug, destination"></label>
+          <label>Status<select id="package-status-filter"><option value="">All statuses</option><option value="active">Active</option><option value="cancelled">Cancelled</option><option value="sold_out">Sold out</option><option value="draft">Draft</option></select></label>
+        </div>
+        <section class="admin-panel">
+          <div class="table-wrap"><table><thead><tr><th>Package</th><th>Destination</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead><tbody id="package-rows"></tbody></table></div>
+          <p class="table-hint">Drag rows to reorder packages when no search or status filter is active.</p>
+        </section>
+      </section>
+
+      <section id="view-destinations" class="admin-view" hidden>
+        <div class="admin-heading">
+          <div><p class="admin-eyebrow">PLACES TO EXPLORE</p><h1>Destinations</h1></div>
+          <button id="add-destination" class="button-primary" type="button">Add destination</button>
+        </div>
+        <div class="admin-toolbar">
+          <label>Search destinations<input id="destination-search" type="search" placeholder="Name, slug, location"></label>
+          <label>Status<select id="destination-status-filter"><option value="">All statuses</option><option value="active">Active</option><option value="draft">Draft</option></select></label>
+        </div>
+        <section class="admin-panel">
+          <div class="table-wrap"><table><thead><tr><th>Destination</th><th>Location</th><th>Featured</th><th>Status</th><th>Actions</th></tr></thead><tbody id="destination-rows"></tbody></table></div>
+        </section>
+      </section>
+
+      <section id="view-bookings" class="admin-view" hidden>
+        <div class="admin-heading"><div><p class="admin-eyebrow">TRAVELLER REQUESTS</p><h1>Bookings</h1></div><a id="booking-export" class="button-secondary export-link" href="/api/admin/bookings/export.csv">Export CSV</a></div>
+        <div class="admin-toolbar booking-filters">
+          <label>Status<select id="booking-status-filter"><option value="">All statuses</option><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="paid">Paid</option><option value="cancelled">Cancelled</option></select></label>
+          <label>From<input id="booking-from" type="date"></label>
+          <label>To<input id="booking-to" type="date"></label>
+          <label>Package<select id="booking-package-filter"><option value="">All packages</option></select></label>
+          <button id="booking-clear-filters" type="button" class="button-secondary">Clear filters</button>
+        </div>
+        <section class="admin-panel">
+          <div class="table-wrap"><table><thead><tr><th>Reference</th><th>Traveller</th><th>Package</th><th>Travel date</th><th>Status</th><th>Total</th><th>Details</th></tr></thead><tbody id="booking-rows"></tbody></table></div>
+        </section>
+      </section>
+
+      <section id="view-messages" class="admin-view" hidden>
+        <div class="admin-heading"><div><p class="admin-eyebrow">CONTACT ENQUIRIES</p><h1>Messages</h1></div></div>
+        <div class="admin-toolbar"><label>Search messages<input id="message-search" type="search" placeholder="Name, email, subject"></label><label>Read status<select id="message-read-filter"><option value="">All messages</option><option value="unread">Unread</option><option value="read">Read</option></select></label></div>
+        <section class="admin-panel"><div class="table-wrap"><table><thead><tr><th>Received</th><th>Name</th><th>Email</th><th>Subject</th><th>Status</th><th>Action</th></tr></thead><tbody id="message-rows"></tbody></table></div></section>
+      </section>
+
+      <section id="view-settings" class="admin-view" hidden>
+        <div class="admin-heading"><div><p class="admin-eyebrow">SITE CONFIGURATION</p><h1>Settings</h1></div></div>
+        <form id="settings-form" class="admin-panel editor-form" enctype="multipart/form-data">
+          <div class="form-grid">
+            <label>Company name<input name="company_name" maxlength="160" required></label>
+            <label>Tagline<input name="tagline" maxlength="300"></label>
+            <label>WhatsApp number<input name="whatsapp_number" maxlength="40" required></label>
+            <label>Contact email<input name="contact_email" type="email" maxlength="160" required></label>
+            <label>Contact phone<input name="contact_phone" maxlength="40"></label>
+            <label>Group discount (%)<input name="group_discount_percent" type="number" min="0" max="100" step="0.01" required></label>
+            <label>Instagram URL<input name="instagram_url" type="url" maxlength="500" placeholder="https://"></label>
+            <label>Facebook URL<input name="facebook_url" type="url" maxlength="500" placeholder="https://"></label>
+            <label>LinkedIn URL<input name="linkedin_url" type="url" maxlength="500" placeholder="https://"></label>
+            <label class="full-span">About text<textarea name="about_text" rows="5" maxlength="10000"></textarea></label>
+            <div class="full-span upload-field"><label for="hero-image">Hero image (JPG, PNG, WebP; max 5 MB)</label><input id="hero-image" name="hero_image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"><div id="hero-image-preview" class="image-preview"></div></div>
+          </div>
+          <div class="dialog-actions"><button type="submit" class="button-primary">Save settings</button></div>
+        </form>
+      </section>
+
+      <section id="view-admins" class="admin-view" hidden>
+        <div class="admin-heading"><div><p class="admin-eyebrow">ACCESS CONTROL</p><h1>Admins</h1></div></div>
+        <section class="admin-panel">
+          <div class="panel-heading"><h2>Admin users</h2></div>
+          <div class="table-wrap"><table><thead><tr><th>Email</th><th>Created</th><th>Action</th></tr></thead><tbody id="admin-rows"></tbody></table></div>
+          <form id="admin-create-form" class="inline-form">
+            <h3>Add admin</h3>
+            <label>Email<input name="email" type="email" maxlength="160" required></label>
+            <label>Temporary password<input name="password" type="password" minlength="12" maxlength="200" required></label>
+            <button type="submit" class="button-primary">Add admin</button>
+          </form>
+        </section>
+        <form id="password-form" class="admin-panel inline-form">
+          <h2>Change your password</h2>
+          <label>Current password<input name="current_password" type="password" autocomplete="current-password" required></label>
+          <label>New password (minimum 12 characters)<input name="new_password" type="password" minlength="12" maxlength="200" autocomplete="new-password" required></label>
+          <button type="submit" class="button-primary">Update password</button>
+        </form>
+      </section>
+    </main>
+
+    <dialog id="package-dialog" class="admin-dialog">
+      <form id="package-form" class="editor-form" enctype="multipart/form-data">
+        <div class="dialog-heading"><div><p class="admin-eyebrow">TRIP DETAILS</p><h2 id="package-form-title">Add package</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Close">×</button></div>
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <label>Title<input name="title" maxlength="160" required></label>
+          <label>Slug<input name="slug" maxlength="120" pattern="[a-z0-9]+(-[a-z0-9]+)*" required></label>
+          <label>Destination<select name="destination_id" id="package-destination"></select></label>
+          <label>Location<input name="location" maxlength="160"></label>
+          <label>Price (KES)<input name="price" type="number" min="0" step="1" required></label>
+          <label>Days<input name="days" type="number" min="1" max="365" required></label>
+          <label>Travel type<select name="type"><option value="all">All styles</option><option value="individual">Individual</option><option value="couple">Couple</option><option value="group">Group</option></select></label>
+          <label>Status<select name="status"><option value="draft">Draft</option><option value="active">Active</option><option value="sold_out">Sold out</option><option value="cancelled">Cancelled</option></select></label>
+          <label>Rating (0–5)<input name="rating" type="number" min="0" max="5" step="0.1" value="0"></label>
+          <label>Sort order<input name="sort_order" type="number" min="0" step="1"></label>
+          <label class="full-span">Summary<textarea name="summary" rows="2" maxlength="500"></textarea></label>
+          <label class="full-span">Description<textarea name="description" rows="4" maxlength="10000"></textarea></label>
+          <label class="full-span cancellation-reason" hidden>Cancellation reason<textarea name="cancel_reason" rows="2" maxlength="500"></textarea></label>
+          <label class="check-label"><input name="featured" type="checkbox"> Featured package</label>
+          <div class="full-span line-editor" data-list="itinerary"><div class="line-heading"><h3>Itinerary</h3><button type="button" class="text-button" data-add-line>Add line</button></div><div class="line-items"></div></div>
+          <div class="full-span line-editor" data-list="inclusions"><div class="line-heading"><h3>Inclusions</h3><button type="button" class="text-button" data-add-line>Add line</button></div><div class="line-items"></div></div>
+          <div class="full-span line-editor" data-list="exclusions"><div class="line-heading"><h3>Exclusions</h3><button type="button" class="text-button" data-add-line>Add line</button></div><div class="line-items"></div></div>
+          <div class="full-span upload-field">
+            <label for="package-main-image">Main image (JPG, PNG, WebP; max 5 MB)</label>
+            <input id="package-main-image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+            <div id="package-image-preview" class="image-preview"></div>
+          </div>
+          <div class="full-span upload-field">
+            <label for="package-gallery">Extra gallery images</label>
+            <input id="package-gallery" name="gallery" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple>
+            <div id="package-gallery-preview" class="gallery-preview"></div>
+          </div>
+        </div>
+        <div class="dialog-actions"><button type="button" class="button-secondary" data-close-dialog>Close</button><button type="submit" class="button-primary">Save package</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="destination-dialog" class="admin-dialog">
+      <form id="destination-form" class="editor-form" enctype="multipart/form-data">
+        <div class="dialog-heading"><div><p class="admin-eyebrow">DESTINATION DETAILS</p><h2 id="destination-form-title">Add destination</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Close">×</button></div>
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <label>Name<input name="name" maxlength="120" required></label>
+          <label>Slug<input name="slug" maxlength="120" pattern="[a-z0-9]+(-[a-z0-9]+)*" required></label>
+          <label>Location<input name="location" maxlength="160"></label>
+          <label>Status<select name="status"><option value="draft">Draft</option><option value="active">Active</option></select></label>
+          <label>Sort order<input name="sort_order" type="number" min="0" step="1"></label>
+          <label class="check-label"><input name="featured" type="checkbox"> Featured destination</label>
+          <label class="full-span">Description<textarea name="description" rows="4" maxlength="5000"></textarea></label>
+          <div class="full-span upload-field"><label for="destination-image">Image (JPG, PNG, WebP; max 5 MB)</label><input id="destination-image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"><div id="destination-image-preview" class="image-preview"></div></div>
+        </div>
+        <div class="dialog-actions"><button type="button" class="button-secondary" data-close-dialog>Close</button><button type="submit" class="button-primary">Save destination</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="booking-dialog" class="admin-dialog">
+      <form id="booking-form" class="editor-form">
+        <div class="dialog-heading"><div><p class="admin-eyebrow">BOOKING DETAILS</p><h2 id="booking-reference">Booking</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Close">×</button></div>
+        <div id="booking-detail-content" class="booking-detail"></div>
+        <label>Status<select name="status"><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="paid">Paid</option><option value="cancelled">Cancelled</option></select></label>
+        <label>Private admin notes<textarea name="admin_notes" rows="4" maxlength="5000"></textarea></label>
+        <div class="dialog-actions"><button type="button" class="button-secondary" data-close-dialog>Close</button><button type="submit" class="button-primary">Save booking</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="message-dialog" class="admin-dialog">
+      <div class="editor-form">
+        <div class="dialog-heading"><div><p class="admin-eyebrow">CONTACT MESSAGE</p><h2 id="message-title">Message</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Close">×</button></div>
+        <div id="message-detail-content" class="message-detail"></div>
+        <div class="dialog-actions"><button type="button" class="button-secondary" data-close-dialog>Close</button><button id="mark-message-read" type="button" class="button-primary">Mark as read</button></div>
+      </div>
+    </dialog>
+
+    <script src="/admin-assets/dashboard.js" defer></script>
+  </body>
+</html>

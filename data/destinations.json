@@ -1,0 +1,13 @@
+[
+  {"name":"Maasai Mara","slug":"maasai-mara","location":"Narok County, Kenya","image":"maasai-mara.jpg","description":"Wide golden grasslands, abundant wildlife and unforgettable safari sunsets.","featured":true},
+  {"name":"Amboseli","slug":"amboseli","location":"Kajiado County, Kenya","image":"amboseli.jpg","description":"Elephant country framed by the snow-capped peak of Mount Kilimanjaro.","featured":true},
+  {"name":"Lake Nakuru","slug":"lake-nakuru","location":"Nakuru County, Kenya","image":"nakuru.jpg","description":"A beautiful Rift Valley lake, rhino sanctuary and a haven for birdlife.","featured":true},
+  {"name":"Naivasha","slug":"naivasha","location":"Nakuru County, Kenya","image":"naivasha.jpg","description":"Lakeside calm, acacia woodland and gentle adventures in the Rift Valley.","featured":true},
+  {"name":"Mombasa","slug":"mombasa","location":"Coast, Kenya","image":"mombasa.jpg","description":"Swahili heritage, ocean breezes and a lively, layered old town.","featured":true},
+  {"name":"Diani Beach","slug":"diani","location":"Kwale County, Kenya","image":"diani.jpg","description":"Soft white sand and warm Indian Ocean water on Kenya's south coast.","featured":true},
+  {"name":"Tsavo","slug":"tsavo","location":"Kenya","image":"tsavo.jpg","description":"Vast wilderness, red-dust elephants and striking volcanic landscapes.","featured":true},
+  {"name":"Dubai","slug":"dubai","location":"United Arab Emirates","image":"dubai.jpg","description":"A vibrant blend of modern landmarks, traditional souks and desert dunes.","featured":false},
+  {"name":"Zanzibar","slug":"zanzibar","location":"Tanzania","image":"zanzibar.jpg","description":"Stone Town stories, spice-scented air and idyllic island beaches.","featured":false},
+  {"name":"Maldives","slug":"maldives","location":"Indian Ocean","image":"maldives.jpg","description":"Turquoise lagoons, coral gardens and peaceful island hideaways.","featured":false},
+  {"name":"Paris","slug":"paris","location":"France","image":"paris.jpg","description":"Art, architecture and café culture in the City of Light.","featured":false}
+]

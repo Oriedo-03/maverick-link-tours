@@ -1,0 +1,28 @@
+{
+  "name": "tours-and-travel-kenya",
+  "version": "1.0.0",
+  "description": "Tours and travel website for Kenya",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "migrate": "node scripts/migrate.js",
+    "create-admin": "node scripts/create-admin.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^12.2.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
+    "helmet": "^9.0.0",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.6",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

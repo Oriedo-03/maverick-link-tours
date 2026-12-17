@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Plan &amp; Book Your Trip | Tours and Travel</title>
+    <meta
+      name="description"
+      content="Tell us about your trip and receive a personalised booking confirmation from Tours and Travel."
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body data-page="booking">
+    <div id="site-header"></div>
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <p class="breadcrumb">Home <span>/</span> Plan your trip</p>
+          <p class="eyebrow eyebrow-light">LET’S MAKE A PLAN</p>
+          <h1>Your next great story<br>starts right here.</h1>
+          <p>
+            Share a few details and our team will be in touch to help shape your
+            trip.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container booking-layout">
+          <div class="booking-intro">
+            <p class="eyebrow">A FEW DETAILS TO GET STARTED</p>
+            <h2>Let’s plan something wonderful.</h2>
+            <p>
+              Choose a package to get an instant estimate. Have a different
+              idea? Leave us a note and we’ll tailor it with you.
+            </p>
+            <div class="booking-assurance">
+              <span>✦</span>
+              <div>
+                <strong>Group of 5 or more?</strong>
+                <p>
+                  <span id="group-discount-copy">Enjoy 10% off the package total. Your estimate updates as you plan.</span>
+                </p>
+              </div>
+            </div>
+            <p class="small-note">
+              Your booking request is not a payment or final reservation. Our
+              team will confirm availability with you.
+            </p>
+          </div>
+
+          <div class="form-panel">
+            <form id="booking-form" novalidate>
+              <div
+                id="booking-feedback"
+                class="form-feedback"
+                aria-live="polite"
+              ></div>
+
+              <label for="booking-package">
+                Tour package
+                <select
+                  id="booking-package"
+                  name="packageSlug"
+                  required
+                >
+                  <option value="">Choose a package</option>
+                </select>
+              </label>
+
+              <div class="form-row">
+                <label for="travel-date">
+                  Travel date
+                  <input
+                    id="travel-date"
+                    name="travelDate"
+                    type="date"
+                    required
+                  >
+                </label>
+                <label for="people">
+                  Number of travellers
+                  <input
+                    id="people"
+                    name="people"
+                    type="number"
+                    min="1"
+                    max="30"
+                    value="2"
+                    required
+                  >
+                </label>
+              </div>
+
+              <label for="tour-type">
+                Travel style
+                <select id="tour-type" name="tourType" required>
+                  <option>Couple</option>
+                  <option>Individual</option>
+                  <option>Group</option>
+                </select>
+              </label>
+
+              <div class="form-row">
+                <label for="traveller-name">
+                  Full name
+                  <input
+                    id="traveller-name"
+                    name="name"
+                    autocomplete="name"
+                    required
+                  >
+                </label>
+                <label for="traveller-phone">
+                  Phone number
+                  <input
+                    id="traveller-phone"
+                    name="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    required
+                  >
+                </label>
+              </div>
+
+              <label for="traveller-email">
+                Email address
+                <input
+                  id="traveller-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                >
+              </label>
+
+              <label for="booking-notes">
+                Anything else we should know?
+                <textarea
+                  id="booking-notes"
+                  name="notes"
+                  rows="3"
+                  placeholder="Occasion, preferences, accessibility needs…"
+                ></textarea>
+              </label>
+
+              <div class="estimate">
+                <span>
+                  Estimated total
+                  <small id="discount-note">
+                    Select a package to see your estimate
+                  </small>
+                </span>
+                <strong id="estimated-total">KES —</strong>
+              </div>
+
+              <button
+                class="button button-coral button-full"
+                type="submit"
+              >
+                Send booking request <span>→</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="/js/main.js" defer></script>
+    <script src="/js/pages.js" defer></script>
+  </body>
+</html>
